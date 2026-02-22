@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Angpao Gift</title>
+    <style>
+        body {
+            background-image: url('img/sincia.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .angpao-container {
+            position: relative;
+            width: 300px; 
+            height: 450px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Efek Cahaya Kuning di Belakang */
+        .angpao-container::before {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 100%;
+            background: radial-gradient(circle, rgb(255, 221, 0) 0%, rgba(255, 223, 0, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: glow-pulse 2s infinite ease-in-out;
+            pointer-events: none; /* Biar gak ganggu hover gambar */
+        }
+
+        @keyframes glow-pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        .angpao-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            transition: opacity 0.4s ease-in-out, transform 0.3s ease;
+            z-index: 1; /* Di atas cahaya */
+        }
+
+        .opened {
+            opacity: 0;
+        }
+
+        /* Efek saat hover */
+        .angpao-container:hover .closed {
+            opacity: 0;
+        }
+
+        .angpao-container:hover .opened {
+            opacity: 1;
+        }
+
+        /* Sedikit efek angkat saat di hover */
+        .angpao-container:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1 style="position: absolute; top: 10%;color:white;">Click the angpao</h1>
+    <div class="angpao-container">
+        <img src="img/opened_angpao.png" alt="Opened Angpao" class="opened">
+        <a href="question.html"><img src="img/closed_angpao.png" alt="Closed Angpao" class="closed"></a>
+    </div>
+
+</body>
+</html>
